@@ -3,10 +3,11 @@
   "name": "동네일보",
   "short_name": "동네일보",
   "lang": "ko",
+  "description": "광주·전남·전북의 생활 뉴스와 심층기사",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f9f1dd",
+  "background_color": "#fdfbf6",
   "theme_color": "#281139",
   "icons": [
     { "src": "/icons/dongne-ilbo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
