@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1d8188c2ce55d75eec708b06dba5134d5a44d5cad81cfaf1d03c554450878da5",
+    "path": "articles/bts-japan-arirang.html",
+    "title": "BTS, 일본서 삿포로 2회·도쿄 7회 추가…내년 1월 7일 첫 추첨 접수",
+    "section": "문화·연예",
+    "summary": "방탄소년단(BTS)이 월드투어 ‘아리랑’ 일본 일정에 공연 9회를 추가한다고 14일 일본 공식 사이트에서 밝혔다.",
+    "image": "assets/concert.webp",
+    "published_at": null
+  },
+  {
+    "id": "481b4885018a5772d4a17152c396417b15ae91ba3d22f0a163393edb56ad7a72",
+    "path": "articles/bts-singapore-arirang.html",
+    "title": "BTS 싱가포르 공연 17일부터 네 차례…센토사 팬 행사는 별도 입장권",
+    "section": "문화·연예",
+    "summary": "방탄소년단(BTS)이 싱가포르 내셔널 스타디움에서 12월 17·19·20·22일 네 차례 공연한다.",
+    "image": "assets/concert.webp",
+    "published_at": null
+  },
+  {
+    "id": "99d1400e4de70b687080c41a862586ae23483dff196ab2e6515c22e1041dafbc",
+    "path": "articles/bts-membership-refunds.html",
+    "title": "BTS 글로벌 멤버십 환불 규정 변경…15일 정오 이후 국내 인증 구매 적용",
+    "section": "문화·연예",
+    "summary": "빅히트 뮤직은 공정거래위원회와 협의한 약관 자율 시정에 따라 BTS 글로벌 아미 멤버십 환불 기준을 바꾼다고 위버스샵에 공지했다.",
+    "image": "assets/membership.webp",
+    "published_at": null
+  },
+  {
+    "id": "5b27b9b8436dad067d26691d8e8b352ebc8cb317de8152fca01f15155274220f",
+    "path": "articles/bts-japan-merch.html",
+    "title": "BTS 일본 투어 굿즈 16일 정오 예약…공연 티켓은 별도",
+    "section": "문화·연예",
+    "summary": "방탄소년단(BTS)의 일본 ‘아리랑’ 투어 공식 상품 사전 예약이 12월 16일 낮 12시부터 23일 오후 6시까지 진행된다.",
+    "image": "assets/membership.webp",
+    "published_at": null
+  },
+  {
+    "id": "5134d6df2835dbd5ddf54285f366b971a08f65e4306e54aac45ea6de05ca6bb9",
+    "path": "articles/stray-kids-skz-replay.html",
+    "title": "스트레이 키즈 ‘SKZ-REPLAY 2026 Pt.2’, 17일 오후 2시 공개 예정",
+    "section": "문화·연예",
+    "summary": "스트레이 키즈의 ‘SKZ-REPLAY 2026 Pt.2’가 12월 17일 오후 2시(한국 시간) 공개될 예정이다.",
+    "image": "assets/music.webp",
+    "published_at": null
+  },
+  {
+    "id": "0ffd1e8ac6ebcc2b2ddb3dd97d70de48383bf7e6166fb8b9f7bb82fbb782ad4a",
+    "path": "articles/samsung-shareholdings.html",
+    "title": "삼성전자 최대주주 등 보유 주식 6,101주 증가…공시상 지분율은 17.32% 유지",
+    "section": "경제·공시",
+    "summary": "삼성전자 최대주주와 특수관계인이 보유한 주식이 직전 보고 때보다 6,101주 늘었다.",
+    "image": "assets/disclosure.webp",
+    "published_at": null
+  }
+]

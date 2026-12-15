@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동네일보 · 호남의 생활 뉴스</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/dongne-ilbo-180.png">
+  <meta name="theme-color" content="#281139">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fdfbf6;
+      --ink: #27222d;
+      --muted: #5d5362;
+      --accent: #6c315d;
+      --line: #d8cfd8;
+      --rule: #36273d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .frame { width: min(100% - clamp(28px, 7vw, 100px), 1340px); margin-inline: auto; }
+    .edition, .footer-inner { display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
+    .edition { padding: .85rem 0 .55rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .brand { text-align: center; padding: clamp(.55rem, 1.75vw, 1.4rem) 0 .8rem; }
+    .brand h1 { margin: 0; color: var(--rule); font: 900 clamp(3.1rem, 8vw, 6.8rem)/1.05 var(--serif); letter-spacing: -.04em; }
+    .brand p { margin: .42rem 0 0; color: var(--accent); font-size: 1rem; }
+    .nav { display: flex; justify-content: center; gap: .15rem clamp(.7rem, 3vw, 2rem); flex-wrap: wrap; border-block: 1px solid var(--line); border-bottom: 3px double var(--rule); }
+    .nav a { padding: .45rem .12rem; font-weight: 700; text-decoration: none; }
+    .nav a:hover { color: var(--accent); text-decoration: underline; }
+    .front { display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr); gap: clamp(16px, 2.3vw, 32px); padding-block: 1.35rem; }
+    .lead { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.25fr); align-items: start; gap: clamp(1rem, 2.1vw, 2rem); }
+    .story { order: -1; min-width: 0; }
+    .kicker { margin: 0 0 .55rem; color: var(--accent); font-weight: 800; }
+    .lead h2 { margin: 0; font: 900 clamp(1.75rem,3.15vw,3.5rem)/1.21 var(--serif); letter-spacing: -.025em; word-break: keep-all; overflow-wrap: anywhere; }
+    .lead h2 a, .latest h3 a, .features h3 a { text-decoration: none; }
+    .lead h2 a:hover, .latest h3 a:hover, .features h3 a:hover { text-decoration: underline; }
+    .number { white-space: nowrap; }
+    .deck { margin: .75rem 0 .9rem; color: var(--muted); font-size: clamp(1rem,1.45vw,1.18rem); line-height:1.65; word-break: keep-all; }
+    .read { color: var(--accent); font-weight: 750; text-decoration: none; }
+    .read:hover { text-decoration: underline; }
+    .lead-media { min-width: 0; margin: 0; }
+    .lead-media a { display: block; }
+    .lead-media img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+    .lead-media figcaption { margin-top: .35rem; color: var(--muted); font-size: .85rem; }
+    .fees { margin-top: 1.2rem; padding: .8rem 0 0; border-top: 1px solid var(--line); }
+    .fees-header { display: flex; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; flex-wrap: wrap; }
+    .fees h2 { margin: 0; font-size: clamp(1.14rem,2.3vw,1.55rem); }
+    .fees-header p, .source { margin: 0; color: var(--muted); font-size: .84rem; }
+    .data { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin: .55rem 0; }
+    .data div { display: flex; align-items: baseline; gap: .25rem .65rem; flex-wrap: wrap; padding: .25rem .5rem; background: #f4edf3; }
+    .data dt { font-weight: 650; overflow-wrap: anywhere; }
+    .data dd { margin: 0; color: var(--accent); font-weight: 900; font-size: clamp(1.3rem,2.25vw,2rem); font-variant-numeric: tabular-nums; }
+    .latest { min-width: 0; padding-left: clamp(12px,2vw,26px); border-left: 1px solid var(--line); }
+    .latest > h2, .features > h2 { margin: 0 0 .65rem; font: 850 clamp(1.3rem,2vw,1.85rem)/1.25 var(--serif); color: var(--rule); }
+    .latest-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,65px); gap: .6rem; align-items: start; padding: .55rem 0; border-top: 1px solid var(--line); }
+    .latest-image { grid-column: 2; grid-row: 1; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    .latest-copy { grid-column: 1; grid-row: 1; min-width: 0; }
+    .latest-card h3 { margin: .15rem 0 0; font-size: 1.06rem; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+    .latest-card p { margin: 0; color: var(--muted); font-size: .89rem; line-height: 1.45; }
+    .latest-card p:first-child { color: var(--accent); font-weight: 750; font-size: .81rem; }
+    .latest-card:not(:first-child) .latest-copy p:last-child { display: none; }
+    .latest-card:first-child .latest-copy p:last-child { margin-top: .3rem; }
+    #latest-status { color: var(--accent); font-size: .85rem; margin: 0 0 .3rem; }
+    .features { padding-block: 1.25rem; border-top: 3px double var(--rule); }
+    .feature-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+    .feature-card { min-width: 0; padding-inline: .85rem; border-left: 1px solid var(--line); }
+    .feature-card:first-child { padding-left: 0; border: 0; }
+    .feature-card:last-child { padding-right: 0; }
+    .feature-image, .feature-image img { display: block; width: 100%; }
+    .feature-image img { height: auto; aspect-ratio: 3/2; object-fit: cover; }
+    .feature-copy { padding-top: .55rem; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.55; }
+    .feature-card .feature-category { color: var(--accent); font-weight: 750; font-size: .84rem; }
+    .feature-card h3 { margin: .22rem 0 .45rem; font-size: clamp(1.1rem,1.4vw,1.38rem); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+    .footer { border-top: 1px solid var(--line); padding-block: 1rem; margin-top: 1rem; font-size: .9rem; }
+    @media (max-width: 960px) {
+      .lead { grid-template-columns: 1fr; }
+      .lead-media img { aspect-ratio: 16/10; }
+      .feature-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+      .feature-card { padding: 0 .65rem 0 0; border: 0; }
+    }
+    @media (max-width: 680px) {
+      .front { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1rem; }
+      .latest { padding: .8rem 0 0; border: 0; border-top: 3px double var(--rule); }
+      .lead { gap: .8rem; }
+      .latest-card { grid-template-columns: minmax(0,1fr) 68px; }
+      .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .data div { flex-direction: column; gap: 0; }
+    }
+    @media (max-width: 420px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { padding: 0 0 .85rem; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+<link rel="stylesheet" href="/assets/typography.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <div class="edition"><span>광주 · 전남 · 전북</span><time datetime="2026-12-15">2026년 12월 15일 지면</time></div>
+      <div class="brand"><h1>동네일보</h1><p>호남의 생활 뉴스</p></div>
+      <nav class="nav" aria-label="지면"><a href="articles/delivery-apps.html">기획기사</a><a href="#latest">새 기사</a><a href="#features">심층기사</a><a href="#fees">배달앱 수수료</a></nav>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="front">
+      <div class="front-main">
+    <section class="lead" aria-labelledby="lead-title">
+      <figure class="lead-media">
+        <a href="articles/delivery-apps.html" aria-label="상생배달앱 기획기사 읽기"><img src="assets/delivery-counter.webp" width="1440" height="960" fetchpriority="high" alt="동네 식당 포장대에서 휴대전화로 음식을 고르는 손과 포장된 한식"></a>
+        <figcaption>배달 주문을 설명하기 위한 AI 생성 이미지</figcaption>
+      </figure>
+      <div class="story">
+        <p class="kicker">생활경제 · 배달앱</p>
+        <h2 id="lead-title"><a href="articles/delivery-apps.html">상생배달앱 예산 <span class="number">1,240억 원</span>…호남 배달비는 얼마나 줄까</a></h2>
+        <p class="deck">앱을 바꾸면 가게의 중개료가 달라질 수 있다. 내가 낼 돈은 메뉴값, 배달비, 쿠폰을 함께 놓고 봐야 한다.</p>
+        <a class="read" href="articles/delivery-apps.html">기획기사 읽기 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="fees" id="fees" aria-labelledby="fee-title">
+      <div class="fees-header"><h2 id="fee-title">가게가 내는 중개수수료율</h2><p>2025년 4월 기준</p></div>
+      <dl class="data">
+        <div><dt>전주맛배달</dt><dd>0%</dd></div>
+        <div><dt>전남 먹깨비</dt><dd>1.5%</dd></div>
+        <div><dt>광주 땡겨요</dt><dd>2%</dd></div>
+      </dl>
+      <p class="source">출처 · <a href="https://www.nabo.go.kr/board/file/down.do?fid=33318533#page=356">국회예산정책처 공공배달앱 현황표 ↗</a></p>
+    </section>
+      </div>
+    <section class="latest" id="latest"><h2>새 기사</h2><p id="latest-status" role="status" hidden></p><div class="latest-grid" id="latest-grid">
+<!-- latest-cards:start -->
+<article class="latest-card"><img class="latest-image" src="assets/concert.webp" width="1200" height="800" alt="" loading="lazy"><div class="latest-copy"><p>문화·연예</p><h3><a href="articles/bts-japan-arirang.html">BTS, 일본서 삿포로 2회·도쿄 7회 추가…내년 1월 7일 첫 추첨 접수</a></h3><p>방탄소년단(BTS)이 월드투어 ‘아리랑’ 일본 일정에 공연 9회를 추가한다고 14일 일본 공식 사이트에서 밝혔다.</p></div></article>
+<article class="latest-card"><img class="latest-image" src="assets/concert.webp" width="1200" height="800" alt="" loading="lazy"><div class="latest-copy"><p>문화·연예</p><h3><a href="articles/bts-singapore-arirang.html">BTS 싱가포르 공연 17일부터 네 차례…센토사 팬 행사는 별도 입장권</a></h3><p>방탄소년단(BTS)이 싱가포르 내셔널 스타디움에서 12월 17·19·20·22일 네 차례 공연한다.</p></div></article>
+<article class="latest-card"><img class="latest-image" src="assets/membership.webp" width="1200" height="800" alt="" loading="lazy"><div class="latest-copy"><p>문화·연예</p><h3><a href="articles/bts-membership-refunds.html">BTS 글로벌 멤버십 환불 규정 변경…15일 정오 이후 국내 인증 구매 적용</a></h3><p>빅히트 뮤직은 공정거래위원회와 협의한 약관 자율 시정에 따라 BTS 글로벌 아미 멤버십 환불 기준을 바꾼다고 위버스샵에 공지했다.</p></div></article>
+<article class="latest-card"><img class="latest-image" src="assets/membership.webp" width="1200" height="800" alt="" loading="lazy"><div class="latest-copy"><p>문화·연예</p><h3><a href="articles/bts-japan-merch.html">BTS 일본 투어 굿즈 16일 정오 예약…공연 티켓은 별도</a></h3><p>방탄소년단(BTS)의 일본 ‘아리랑’ 투어 공식 상품 사전 예약이 12월 16일 낮 12시부터 23일 오후 6시까지 진행된다.</p></div></article>
+<article class="latest-card"><img class="latest-image" src="assets/music.webp" width="1200" height="800" alt="" loading="lazy"><div class="latest-copy"><p>문화·연예</p><h3><a href="articles/stray-kids-skz-replay.html">스트레이 키즈 ‘SKZ-REPLAY 2026 Pt.2’, 17일 오후 2시 공개 예정</a></h3><p>스트레이 키즈의 ‘SKZ-REPLAY 2026 Pt.2’가 12월 17일 오후 2시(한국 시간) 공개될 예정이다.</p></div></article>
+<article class="latest-card"><img class="latest-image" src="assets/disclosure.webp" width="1200" height="800" alt="" loading="lazy"><div class="latest-copy"><p>경제·공시</p><h3><a href="articles/samsung-shareholdings.html">삼성전자 최대주주 등 보유 주식 6,101주 증가…공시상 지분율은 17.32% 유지</a></h3><p>삼성전자 최대주주와 특수관계인이 보유한 주식이 직전 보고 때보다 6,101주 늘었다.</p></div></article>
+<!-- latest-cards:end -->
+    </div></section>
+    </div>
+    <section class="features" id="features" aria-labelledby="features-title"><h2 id="features-title">심층기사</h2><div class="feature-grid">
+      <article class="feature-card">
+        <a class="feature-image" href="articles/jeonju-transit.html" tabindex="-1" aria-hidden="true"><img src="assets/jeonju-transit.webp" width="1200" height="800" alt="" loading="lazy"></a>
+        <div class="feature-copy"><p class="feature-category">전주 · 교통</p><h3><a href="articles/jeonju-transit.html">전주 청소년 버스비 20% 환급…카드 등록하고 한 달 이용액 확인</a></h3><p>전주시의 ‘모두의카드’ 환급 대상이 12월 1일부터 만 13~18세로 확대됐다. 전주시가 제시한 카드요금으로 매달 시내버스를 40번 타는 청소년이라면 5만 2,000원을 내고 정률형으로 1만 400원을 돌려받는 계산이다.</p></div>
+      </article>
+      <article class="feature-card">
+        <a class="feature-image" href="articles/gwangju-bus.html" tabindex="-1" aria-hidden="true"><img src="assets/gwangju-bus.webp" width="1200" height="800" alt="" loading="lazy"></a>
+        <div class="feature-copy"><p class="feature-category">광주 · 교통</p><h3><a href="articles/gwangju-bus.html">광주 160번은 왜 청소년 반값 할인이 안 될까</a></h3><p>광주에서 타도 160번 버스에는 광주G-패스 청소년 할인이 적용되지 않는다. 정류장이 광주에 있어도 인접 지역이 운영하는 농어촌버스이기 때문이다. 다만 광주 기본요금이 쓰일 수 있고, 광주와 나주 사이의 환승 할인은 별도 규칙을 따른다.</p></div>
+      </article>
+      <article class="feature-card">
+        <a class="feature-image" href="articles/jeonju-creative.html" tabindex="-1" aria-hidden="true"><img src="assets/jeonju-creative.webp" width="1200" height="800" alt="" loading="lazy"></a>
+        <div class="feature-copy"><p class="feature-category">전주 · 문화</p><h3><a href="articles/jeonju-creative.html">전주 청소년 창작기지는 밤 9시까지…녹음·촬영실 예약은 따로</a></h3><p>전주혁신도시 복합문화센터 청소년 창작기지는 화~금요일 밤 9시까지 연다. 방과 후 모일 장소를 찾는 학생과 녹음실을 빌리려는 학생은 서로 다른 안내 창구를 이용해야 한다.</p></div>
+      </article>
+      <article class="feature-card">
+        <a class="feature-image" href="articles/voice-scam.html" tabindex="-1" aria-hidden="true"><img src="assets/voice-scam.webp" width="1200" height="800" alt="" loading="lazy"></a>
+        <div class="feature-copy"><p class="feature-category">디지털 · 안전</p><h3><a href="articles/voice-scam.html">자녀 목소리로 송금을 요구하면…금감원은 직접 확인 권고</a></h3><p>자녀가 우는 목소리를 들려주며 돈을 요구하는 전화에 금융감독원이 소비자경보를 냈다. 금감원은 통화를 끊고 자녀에게 직접 연락하라고 권했다. 호남에서 합성 음성이 확인된 피해 건수는 경찰의 공개 통계로 따로 집계할 수 없었다.</p></div>
+      </article>
+      <article class="feature-card">
+        <a class="feature-image" href="articles/safety-checks.html" tabindex="-1" aria-hidden="true"><img src="assets/safety-checks.webp" width="1200" height="800" alt="" loading="lazy"></a>
+        <div class="feature-copy"><p class="feature-category">지역 · 안전</p><h3><a href="articles/safety-checks.html">경찰서·소방서 525곳 안전점검 예고…호남 대상지는 미공개</a></h3><p>청와대는 12월 14일 전국 525개 경찰서·소방서의 서장이 그 주에 지역 안전 취약 요인을 점검한다고 밝혔다. 서울에서 시작한 총리의 현장 방문과 전국 기관의 점검 계획은 공개됐지만, 호남에서 어느 장소에 어떤 개선 조치가 필요한지는 이 발표에서 확인되지 않는다.</p></div>
+      </article>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="frame footer-inner"><strong>동네일보</strong><span>광주 · 전남 · 전북</span></div></footer>
+  <script>
+    const latestGrid = document.getElementById('latest-grid');
+    const latestStatus = document.getElementById('latest-status');
+    const shownPaths = () => Array.from(latestGrid.querySelectorAll('h3 a'), link => link.getAttribute('href')).join('|');
+    function latestCard(article) {
+      const card = document.createElement('article');
+      card.className = 'latest-card';
+      if (typeof article.image === 'string' && /^assets\/[a-z0-9-]+\.webp$/.test(article.image)) {
+        const image = new Image(1200, 800);
+        image.className = 'latest-image';
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = article.image;
+        card.append(image);
+      }
+      const copy = document.createElement('div');
+      copy.className = 'latest-copy';
+      const category = document.createElement('p');
+      category.textContent = article.section;
+      const heading = document.createElement('h3');
+      const link = document.createElement('a');
+      link.href = article.path;
+      link.textContent = article.title;
+      heading.append(link);
+      const summary = document.createElement('p');
+      summary.textContent = article.summary;
+      copy.append(category, heading, summary);
+      card.append(copy);
+      return card;
+    }
+    async function updateLatest() {
+      try {
+        const response = await fetch('/latest.json', { cache: 'no-store' });
+        if (!response.ok) return;
+        const articles = (await response.json())
+          .filter(item => typeof item.path === 'string' && /^articles\/[a-z0-9-]+\.html$/.test(item.path))
+          .slice(0, 12);
+        if (!articles.length || articles.map(item => item.path).join('|') === shownPaths()) return;
+        latestGrid.replaceChildren(...articles.map(latestCard));
+        latestStatus.hidden = false;
+        latestStatus.textContent = '새 기사 목록이 갱신됐습니다.';
+      } catch {
+        // 연결을 다시 확인할 때까지 현재 목록을 보여 준다.
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateLatest();
+    });
+    updateLatest();
+    setInterval(() => { if (!document.hidden) updateLatest(); }, 20000);
+  </script>
+</body>
+</html>

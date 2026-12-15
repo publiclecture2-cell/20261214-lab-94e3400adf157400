@@ -1,0 +1,19 @@
+/* 그리운 프롬솔 · 제작 그리운 · https://noonnu.cc/font_page/1886 */
+@font-face {
+  font-family: "DearFromsol";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161334@griun-fromsol-rg/griun-fromsol-rg/Griun_Fromsol-Rg.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --dongne-font: "DearFromsol", "Noto Sans CJK KR", system-ui, sans-serif;
+  --serif: var(--dongne-font);
+  --sans: var(--dongne-font);
+}
+
+body, body h1, body h2, body h3 {
+  font-family: var(--dongne-font);
+}
+
+body article :is(p, li) { line-height: 1.85; }
