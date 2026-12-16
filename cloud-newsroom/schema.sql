@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS cardnews (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    project TEXT NOT NULL
+);

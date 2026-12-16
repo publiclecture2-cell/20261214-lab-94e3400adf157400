@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>동네일보 카드뉴스 편집기</title><link rel="stylesheet" href="/admin/style.css"><script src="/admin/editor.js" defer></script></head>
+<body>
+<header><a href="/">동네일보</a><button id="logout">로그아웃</button><h1>카드뉴스 편집기</h1></header>
+<main>
+<section aria-label="카드 미리보기">
+<nav><button id="prev">이전</button><output id="page"></output><button id="next">다음</button></nav>
+<div id="viewport"><article id="card"></article></div>
+<div class="row"><button id="earlier">앞으로 이동</button><button id="later">뒤로 이동</button></div>
+</section>
+<section class="tools">
+<div class="row"><button id="existing">기존 카드 불러오기</button><button id="new">새 카드 4장</button><button id="undo">되돌리기</button></div>
+<label>기사 제목 <input id="headline" maxlength="300"></label>
+<label>원문 주소 <input id="source" type="url" maxlength="1000"></label>
+<div class="row"><label>배경색 <input id="background" type="color"></label><button id="add-text">글자 추가</button><button id="remove">선택 요소 삭제</button></div>
+<label>배경 이미지 교체 <input id="upload-background" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label>이미지 층 추가·교체 <input id="upload-layer" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<p>한 장짜리 PNG도 배경으로 열 수 있습니다. 그 위에 새 글자나 그림을 올리세요. PNG에 들어 있는 기존 문구는 편집 가능한 원본을 불러오거나 새 카드에서 글자와 그림을 따로 배치해 다시 만드세요.</p>
+<fieldset id="format"><label>글꼴 <select id="font"><option value="sans">고딕</option><option value="serif">명조</option><option value="mono">고정폭</option></select></label><label>글자 크기 <input id="size" type="number" min="18" max="180"></label><label>글자색 <input id="color" type="color"></label><label>정렬 <select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label></fieldset>
+<p>글자를 눌러 고치고, 손잡이를 끌어 위치와 크기를 바꾸세요.</p>
+<div class="row"><button id="save">저장</button><button id="png">PNG 내려받기</button><button id="saved-png">보관한 PNG 열기</button></div>
+<p id="status" role="status"></p>
+</section>
+</main></body></html>

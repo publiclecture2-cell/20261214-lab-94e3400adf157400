@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font: 16px system-ui, sans-serif; color: #f8f2e5; background: #101926; }
+header, main { max-width: 880px; margin: auto; }
+h1 { margin: .55rem 0 1rem; }
+h2 { margin-top: 0; }
+main { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+nav, .actions { display: flex; gap: .6rem; align-items: center; margin-bottom: .65rem; flex-wrap: wrap; }
+nav { justify-content: space-between; }
+a { color: #ffd18c; }
+button, input, select { font: inherit; }
+button { border: 1px solid #566274; color: inherit; background: #253349; border-radius: .45rem; padding: .55rem .8rem; }
+button:disabled { opacity: .45; }
+#save { background: #ffd18c; color: #22150c; }
+#viewport { width: 100%; aspect-ratio: 9 / 16; overflow: clip; position: relative; background: #101b31; }
+#card { transform-origin: top left; position: absolute; }
+.textbox { position: absolute; }
+.copy { white-space: pre-wrap; overflow-wrap: anywhere; outline: none; }
+.textbox.selected { z-index: 1; outline: 4px solid #ffd18c; }
+.handle { position: absolute; padding: 0; touch-action: none; font-size: 32px; min-width: 76px; min-height: 76px; display: none; }
+.selected .handle { display: block; }
+.move { left: 0; bottom: 100%; cursor: move; }
+.resize { right: 0; top: 100%; cursor: ew-resize; }
+.tools { background: #172436; padding: 1rem; border-radius: .65rem; }
+fieldset { border: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin: .8rem 0; }
+label { display: grid; gap: .25rem; }
+input, select { min-width: 0; width: 100%; min-height: 2.5rem; }
+.original { display: inline-block; margin-top: .7rem; }
+#status { min-height: 1.5em; }
+@media (max-width: 640px) { main { grid-template-columns: 1fr; } }
+header > button { float: right; }
+.row { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0; align-items:end; }
+label { margin-top:.45rem; }
+input:not([type=color]), select { background:#101926; color:#fff8e9; border:1px solid #65748b; padding:.4rem; border-radius:.25rem; }
+.layer img { width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.layer { position:absolute; }
+.layer.selected { outline:4px solid #ffd18c; z-index:1; }
+.layer .move { bottom:auto; top:0; transform:translateY(-65%); }
+.layer .resize { top:auto; bottom:0; transform:translateY(65%); }
+#viewport { aspect-ratio:4/5; }

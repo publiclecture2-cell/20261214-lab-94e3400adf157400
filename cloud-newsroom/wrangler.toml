@@ -1,0 +1,21 @@
+name = "moondo-20261214-room-18"
+main = "worker.js"
+compatibility_date = "2026-12-16"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "kingkong.gltr-ous.us/*", zone_name = "gltr-ous.us" }]
+
+[assets]
+directory = "./.assets"
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = ["/admin", "/admin/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dongne-cardnews-18"
+database_id = "0a35671b-8e62-4e38-afdc-f16d9e69cf6e"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "dongne-cardnews-18"

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>새 기사 전체 · 동네일보</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/dongne-ilbo-180.png">
+  <meta name="apple-mobile-web-app-title" content="동네일보">
+  <meta name="theme-color" content="#281139">
+  <link rel="stylesheet" href="/assets/typography.css">
+  <style>
+    :root { color-scheme:light; --ink:#27222d; --muted:#5d5362; --line:#d8cfd8; --accent:#6c315d; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fdfbf6; font-size:1.05rem; line-height:1.55; }
+    .frame { width:min(100% - 2rem, 58rem); margin:auto; }
+    header { border-bottom:3px double #36273d; padding:.8rem 0; }
+    header .frame { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    a { color:inherit; text-underline-offset:.2em; }
+    header a:first-child { font-size:1.4rem; font-weight:800; text-decoration:none; }
+    a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    main { padding-block:clamp(1rem,4vw,2.5rem); }
+    h1 { margin:0 0 .25rem; font-size:clamp(2rem,5vw,3rem); line-height:1.2; }
+    .count { margin:0 0 1rem; color:var(--muted); }
+    .archive-list { margin:0; padding:0; list-style:none; }
+    .archive-entry { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,115px); align-items:start; gap:.7rem 1rem; padding:.85rem 0; border-top:1px solid var(--line); }
+    .archive-entry h2 { margin:.12rem 0; font-size:clamp(1.17rem,2.6vw,1.55rem); line-height:1.36; word-break:keep-all; overflow-wrap:anywhere; }
+    .archive-entry h2 a { text-decoration:none; }
+    .archive-entry h2 a:hover { text-decoration:underline; }
+    .archive-entry img { width:100%; height:auto; display:block; aspect-ratio:3/2; object-fit:cover; }
+    .category,.summary { margin:0; color:var(--muted); font-size:.94rem; }
+    .category { color:var(--accent); font-weight:750; }
+    .pages { display:flex; align-items:center; justify-content:center; gap:.75rem; border-top:1px solid var(--line); padding-top:1rem; }
+    .pages button { font:inherit; color:var(--ink); background:transparent; border:1px solid var(--line); padding:.35rem .62rem; cursor:pointer; }
+    .pages button:disabled { opacity:.45; cursor:default; }
+    [hidden] { display:none!important; }
+    @media(max-width:480px) {
+      .archive-entry { grid-template-columns:minmax(0,1fr) 68px; gap:.65rem; }
+      .summary { font-size:.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="frame"><a href="/">동네일보</a><a href="/#latest">첫 화면의 새 기사</a></div></header>
+  <main class="frame">
+    <h1 id="archive-title" tabindex="-1">새 기사 전체</h1>
+    <p class="count">공개 순서 · {{COUNT}}편</p>
+    <ol class="archive-list" id="archive-list">{{ENTRIES}}</ol>
+    <nav class="pages" aria-label="기사 목록 페이지" id="archive-pages" hidden>
+      <button id="archive-prev" type="button">이전 페이지</button>
+      <span id="archive-page" role="status"></span>
+      <button id="archive-next" type="button">다음 페이지</button>
+    </nav>
+  </main>
+  <script>
+    const entries = [...document.querySelectorAll('.archive-entry')];
+    const size = 18;
+    const total = Math.ceil(entries.length / size);
+    const previous = document.getElementById('archive-prev');
+    const next = document.getElementById('archive-next');
+    const title = document.getElementById('archive-title');
+    let current = 0;
+    function showPage() {
+      entries.forEach((entry, i) => { entry.hidden = Math.floor(i / size) !== current; });
+      previous.disabled = current === 0;
+      next.disabled = current === total - 1;
+      document.getElementById('archive-page').textContent = (current + 1) + ' / ' + total;
+    }
+    function go(step) {
+      current += step;
+      showPage();
+      title.focus();
+    }
+    if (total > 1) {
+      document.getElementById('archive-pages').hidden = false;
+      previous.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      showPage();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+{
+  "title": "상생배달앱 예산 1,240억 원…호남 배달비는 얼마나 줄까",
+  "url": "https://kingkong.gltr-ous.us/articles/delivery-apps.html",
+  "cards": [
+    {
+      "id": "1",
+      "color": "#101b31",
+      "background": "seed-1",
+      "layers": [
+        {
+          "type": "text",
+          "text": "동네일보  /  생활경제",
+          "x": 76,
+          "y": 65,
+          "w": 928,
+          "h": 210,
+          "size": 31,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "호남 배달비,\n내가 낼 돈은?",
+          "x": 115,
+          "y": 150,
+          "w": 928,
+          "h": 210,
+          "size": 90,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "공공배달앱을 쓰면\n내가 낼 돈과 가게 부담은\n어떻게 달라질까",
+          "x": 76,
+          "y": 960,
+          "w": 928,
+          "h": 210,
+          "size": 48,
+          "color": "#fff8e9",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "동네일보 기획기사  ·  AI 삽화",
+          "x": 76,
+          "y": 1254,
+          "w": 928,
+          "h": 210,
+          "size": 24,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "color": "#101b31",
+      "background": "seed-2",
+      "layers": [
+        {
+          "type": "text",
+          "text": "01  /  확정된 예산",
+          "x": 76,
+          "y": 65,
+          "w": 928,
+          "h": 210,
+          "size": 31,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "1,240억 원",
+          "x": 76,
+          "y": 134,
+          "w": 928,
+          "h": 210,
+          "size": 117,
+          "color": "#fff8e9",
+          "weight": 900,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "국회가 2027년 상생배달앱\n사업비를 확정했다.\n호남 지역별 배정액은 미공개.",
+          "x": 76,
+          "y": 960,
+          "w": 928,
+          "h": 210,
+          "size": 45,
+          "color": "#fff8e9",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "출처  중소벤처기업부 국회 확정 예산  ·  AI 삽화",
+          "x": 76,
+          "y": 1254,
+          "w": 928,
+          "h": 210,
+          "size": 24,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "color": "#101b31",
+      "background": "seed-3",
+      "layers": [
+        {
+          "type": "text",
+          "text": "02  /  주문하는 사람",
+          "x": 76,
+          "y": 65,
+          "w": 928,
+          "h": 210,
+          "size": 31,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "결제액은\n얼마일까?",
+          "x": 76,
+          "y": 134,
+          "w": 928,
+          "h": 210,
+          "size": 90,
+          "color": "#fff8e9",
+          "weight": 900,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "메뉴값 + 배달비 − 적용 할인\n같은 메뉴도 배달비와 쿠폰에 따라\n마지막에 낼 돈이 달라진다.",
+          "x": 76,
+          "y": 960,
+          "w": 928,
+          "h": 210,
+          "size": 44,
+          "color": "#fff8e9",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "출처  동네일보·전주MBC  ·  AI 삽화",
+          "x": 76,
+          "y": 1254,
+          "w": 928,
+          "h": 210,
+          "size": 24,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "color": "#101b31",
+      "background": "seed-4",
+      "layers": [
+        {
+          "type": "text",
+          "text": "03  /  동네 가게",
+          "x": 76,
+          "y": 65,
+          "w": 928,
+          "h": 210,
+          "size": 31,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "중개료는\n0~2%",
+          "x": 76,
+          "y": 134,
+          "w": 928,
+          "h": 210,
+          "size": 90,
+          "color": "#fff8e9",
+          "weight": 900,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "전주맛배달 0% · 전남 먹깨비 1.5%\n광주 땡겨요 2% (2025년 4월)\n실제 부담에는 결제수수료·배달비도 반영",
+          "x": 76,
+          "y": 921,
+          "w": 928,
+          "h": 210,
+          "size": 39,
+          "color": "#fff8e9",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "출처  국회예산정책처 공공배달앱 현황표  ·  AI 삽화",
+          "x": 76,
+          "y": 1097,
+          "w": 928,
+          "h": 210,
+          "size": 24,
+          "color": "#ffd18c",
+          "weight": 700,
+          "align": "left",
+          "font": "sans"
+        },
+        {
+          "type": "text",
+          "text": "원문  상생배달앱 예산 1,240억 원…호남 배달비는 얼마나 줄까\nhttps://kingkong.gltr-ous.us/articles/delivery-apps.html",
+          "x": 76,
+          "y": 1188,
+          "w": 928,
+          "h": 210,
+          "size": 24,
+          "color": "#fff8e9",
+          "weight": 500,
+          "align": "left",
+          "font": "sans"
+        }
+      ]
+    }
+  ]
+}

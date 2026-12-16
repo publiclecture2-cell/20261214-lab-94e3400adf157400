@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동네일보 뉴스룸</title>
+  <style>
+    :root { color-scheme:light; --ink:#242033; --muted:#645e72; --line:#e2dce8; --surface:#fff; --accent:#512c68; --wash:#f6f3f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--wash); color:var(--ink); font:1rem/1.55 system-ui,sans-serif; }
+    main { width:min(78rem, 100% - clamp(2rem,7vw,6rem)); margin:auto; padding-block:clamp(1rem,4vw,3rem); }
+    h1,h2,h3,p { margin:0; }
+    h1 { font-size:clamp(1.8rem,5vw,3.05rem); line-height:1.2; letter-spacing:-.055em; }
+    h2 { font-size:1.24rem; margin-bottom:.8rem; letter-spacing:-.025em; }
+    h3 { font-size:1rem; }
+    a { color:var(--accent); text-underline-offset:.2em; }
+    a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .masthead { padding-bottom:.75rem; border-bottom:1px solid var(--line); }
+    .masthead-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem 1.25rem; padding-bottom:.8rem; }
+    .site-link { font-weight:700; font-size:.87rem; }
+    nav { display:flex; flex-wrap:wrap; gap:.3rem .45rem; }
+    nav a { padding:.4rem .65rem; border-radius:.35rem; text-decoration:none; font-size:.88rem; font-weight:650; }
+    nav a:hover { background:#eee5f3; text-decoration:underline; }
+    section { margin-top:1.4rem; scroll-margin-top:1rem; }
+    .schedule { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.65rem; margin-top:1rem; }
+    .schedule > p,.schedule > a { background:var(--surface); border:1px solid var(--line); border-radius:.5rem; padding:.63rem .8rem; color:var(--muted); font-size:.82rem; }
+    .schedule strong { display:block; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .schedule > a { display:grid; align-content:center; justify-content:start; color:var(--accent); font-weight:700; }
+    .workspace { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:1rem; align-items:start; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:.7rem; }
+    .cards > article,.updates { min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:.65rem; padding:clamp(.8rem,2vw,1.25rem); overflow-wrap:anywhere; }
+    .cards > article header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.35rem .65rem; margin-bottom:.3rem; }
+    .cards > article h3 a { text-decoration:none; }
+    .cards > article h3 a:hover { text-decoration:underline; }
+    .cards > article p,.updates li > span,.post-meta,.status { color:var(--muted); font-size:.81rem; }
+    .status { background:#f0edf5; padding:.1rem .45rem; border-radius:.35rem; white-space:nowrap; }
+    .error { color:#9b341b!important; }
+    .status.error { background:#fff0e9; }
+    .cards > article .latest { margin-top:.6rem; }
+    .post-title,.updates li > a:first-child { color:var(--ink); font-weight:650; font-size:.95rem; text-decoration:none; }
+    .post-title:hover,.updates li > a:first-child:hover { text-decoration:underline; }
+    .post-meta { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem .55rem; margin-top:.25rem; }
+    time { font-variant-numeric:tabular-nums; }
+    ul { list-style:none; margin:.35rem 0 0; padding:0; }
+    li { padding:.56rem 0; }
+    li + li { border-top:1px solid var(--line); }
+    .updates li > span { margin-right:.35rem; }
+    #draft-list li > a:first-child { display:block; margin-bottom:.15rem; }
+    details { margin-top:.7rem; border-top:1px solid var(--line); padding-top:.5rem; }
+    summary { cursor:pointer; color:var(--accent); font-size:.87rem; }
+    button { margin:.18rem .3rem .18rem 0; padding:.27rem .55rem; color:var(--accent); background:#fff; border:1px solid #cbbacf; border-radius:.34rem; font:650 .78rem/1.35 system-ui,sans-serif; cursor:pointer; }
+    button:hover:not(:disabled) { background:#f2eaf6; }
+    button:disabled { cursor:default; opacity:.65; }
+    .draft-action { display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem; }
+    .draft-action [role="status"] { color:var(--accent); }
+    .list-footer { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin-top:.6rem; align-items:center; font-size:.86rem; }
+    .culture-spotlight { margin-bottom:.7rem; }
+    [hidden] { display:none!important; }
+    @media (max-width:750px) { .workspace { display:block; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="masthead-top">
+        <h1>동네일보 뉴스룸</h1>
+        <a class="site-link" href="https://kingkong.gltr-ous.us/">공개 홈페이지 ↗</a>
+      </div>
+      <nav aria-label="뉴스룸 메뉴">
+        <a href="/admin">관리자 · 카드뉴스</a>
+        <a href="/admin">관리자</a>
+        <a href="#drafts">기사 초안</a>
+        <a href="#planning">기획기사</a>
+        <a href="#updates">새 글</a>
+        <a href="#social">소셜·블로그</a>
+        <a href="#culture">문화·연예</a>
+        <a href="#press">보도자료·공시</a>
+      </nav>
+    </header>
+    <div class="schedule" aria-label="확인 일정">
+      <p>최근 확인 <strong id="last-check" data-checked="{{CHECKED_AT}}">{{LAST}}</strong></p>
+      <p>다음 확인 <strong id="next-check">{{NEXT}}</strong> (한국 시간)</p>
+      <p>확인 시간 <strong>매일 09:00–21:00 정각</strong></p>
+      <button type="button" id="check-now">취재 목록 새로고침</button>
+      <span id="check-status" role="status"></span>
+    </div>
+    <section id="updates" class="updates">
+      <h2>새 글 {{TOTAL}}건</h2>
+      {{UPDATES}}
+      <div class="list-footer">
+        <button type="button" id="updates-more" hidden aria-expanded="false" aria-controls="update-list">새 글 더 보기</button>
+        <a href="/new-items.jsonl" download>전체 기록 내려받기</a>
+      </div>
+    </section>
+    <div class="workspace">
+      <section id="drafts" class="updates">
+        <h2>기사 초안</h2>
+        <p id="draft-status" role="status">초안 목록을 불러오는 중입니다.</p>
+        <ul id="draft-list"></ul>
+        <button type="button" id="drafts-more" hidden aria-expanded="false" aria-controls="draft-list">초안 더 보기</button>
+      </section>
+      <section id="planning" class="updates">
+        <h2>기획기사</h2>
+        <ul id="planning-list"></ul>
+      </section>
+    </div>
+    {{SOURCES}}
+    <script>
+      const checkButton = document.getElementById('check-now');
+      const checkStatus = document.getElementById('check-status');
+      checkButton.addEventListener('click', async () => {
+        checkButton.disabled = true;
+        checkStatus.textContent = '출처에서 새 글을 확인하는 중입니다.';
+        try {
+          const response = await fetch('/api/check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+          });
+          if (response.status === 409) {
+            checkStatus.textContent = '이미 확인 중입니다. 잠시 후 다시 눌러 주세요.';
+            return;
+          }
+          if (!response.ok) throw new Error('check failed');
+          const { added, failed } = await response.json();
+          await refreshSources();
+          checkStatus.textContent = `새 글 ${added}건 · 확인 실패 ${failed}곳`;
+        } catch {
+          checkStatus.textContent = '취재 목록을 새로고침하지 못했습니다. 다시 시도해 주세요.';
+        } finally {
+          checkButton.disabled = false;
+        }
+      });
+
+      async function refreshSources() {
+        const response = await fetch('/', { cache: 'no-store' });
+        if (!response.ok) throw new Error('list update failed');
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const last = document.getElementById('last-check');
+        const updated = page.getElementById('last-check');
+        if (updated.dataset.checked <= last.dataset.checked) return;
+        const expanded = document.getElementById('updates-more').getAttribute('aria-expanded');
+        for (const id of ['updates', 'social', 'press', 'culture', 'last-check', 'next-check']) {
+          document.getElementById(id).replaceWith(page.getElementById(id));
+        }
+        document.getElementById('updates-more').setAttribute('aria-expanded', expanded);
+        compactUpdates();
+      }
+
+      setInterval(() => refreshSources().catch(() => {}), 30000);
+
+      function compactList(list, button, label) {
+        if (!list) return () => {};
+        const update = () => {
+          const open = button.getAttribute('aria-expanded') === 'true';
+          const extra = list.children.length - 6;
+          button.hidden = extra <= 0;
+          button.textContent = open ? '접기' : label + ' (' + extra + '건)';
+          Array.from(list.children).forEach((row, i) => { row.hidden = !open && i >= 6; });
+        };
+        button.addEventListener('click', () => {
+          const open = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!open));
+          update();
+        });
+        update();
+        return update;
+      }
+      function compactUpdates() {
+        compactList(document.getElementById('update-list'), document.getElementById('updates-more'), '새 글 더 보기');
+      }
+      compactUpdates();
+      const list = document.getElementById('draft-list');
+      const compactDrafts = compactList(list, document.getElementById('drafts-more'), '초안 더 보기');
+      const status = document.getElementById('draft-status');
+      async function refreshDrafts() {
+        try {
+          const response = await fetch('/api/drafts', { cache: 'no-store' });
+          if (!response.ok) throw new Error();
+          const drafts = await response.json();
+          const known = new Set(Array.from(list.children, row => row.dataset.id));
+          for (const draft of [...drafts].reverse()) {
+            if (known.has(draft.id)) continue;
+            const row = document.createElement('li');
+            row.dataset.id = draft.id;
+            const link = document.createElement('a');
+            link.href = '/drafts/' + draft.id;
+            link.textContent = draft.title;
+            const meta = document.createElement('span');
+            meta.textContent = draft.published + (draft.practice ? ' · 연습용 초안' : '');
+            const button = document.createElement('button');
+            button.textContent = '이 기사 심층기획';
+            const progress = document.createElement('span');
+            progress.setAttribute('role', 'status');
+            button.addEventListener('click', async () => {
+              button.disabled = true;
+              progress.textContent = '취재 중';
+              try {
+                const request = await fetch('/api/planning/' + draft.id, {
+                  method: 'POST', headers: { 'Content-Type': 'application/json' }
+                });
+                if (!request.ok) throw new Error();
+                refreshPlanning();
+              } catch {
+                button.disabled = false;
+                progress.textContent = '취재 요청 실패';
+              }
+            });
+            row.append(link, button, meta, progress);
+            if (!draft.practice) {
+              const publish = document.createElement('button');
+              publish.type = 'button';
+              publish.dataset.publication = draft.id;
+              publish.textContent = '홈페이지에 공개';
+              const feedback = document.createElement('span');
+              feedback.setAttribute('role', 'status');
+              publish.addEventListener('click', async () => {
+                publish.disabled = true;
+                feedback.textContent = '홈페이지에 올리는 중';
+                try {
+                  const response = await fetch('/api/publish/' + draft.id, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }
+                  });
+                  if (!response.ok) throw new Error();
+                  showPublished(await response.json());
+                } catch {
+                  publish.disabled = false;
+                  feedback.textContent = '공개하지 못했습니다. 다시 시도할 수 있습니다.';
+                }
+              });
+              row.append(publish, feedback);
+            }
+            list.prepend(row);
+          }
+          compactDrafts();
+          status.textContent = drafts.length ? '' : '저장된 초안이 없습니다.';
+        } catch {
+          status.textContent = '초안 목록을 불러오지 못했습니다. 잠시 후 다시 확인합니다.';
+        }
+      }
+      async function refreshPlanning() {
+        try {
+          const response = await fetch('/api/planning', { cache: 'no-store' });
+          if (!response.ok) throw new Error();
+          const jobs = await response.json();
+          const plans = document.getElementById('planning-list');
+          plans.replaceChildren(...jobs.map(job => {
+            const done = job.state === 'done';
+            const failed = job.state === 'failed';
+            const note = done ? '기획기사 읽기' : failed ? job.error : '취재 중';
+            const url = '/planning/' + job.id;
+            const draft = Array.from(list.children).find(row => row.dataset.id === job.id);
+            if (draft) {
+              draft.querySelector('button').disabled = !failed;
+              const progress = draft.querySelector('[role="status"]');
+              if (done) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.textContent = note;
+                progress.replaceChildren(link);
+              } else {
+                progress.textContent = note;
+              }
+            }
+            const item = document.createElement('li');
+            if (done) {
+              const link = document.createElement('a');
+              link.href = url;
+              link.textContent = job.title;
+              item.append(link);
+            } else {
+              item.textContent = job.title + ' · ' + note;
+            }
+            return item;
+          }));
+        } catch {
+          document.getElementById('planning-list').textContent = '기획기사 목록을 불러오지 못했습니다.';
+        }
+      }
+      const draftActions = [...document.querySelectorAll('.draft-action')];
+      function renderDraftRequest(key, request) {
+        for (const action of draftActions) {
+          if (action.dataset.draftKey !== key) continue;
+          const button = action.querySelector('button');
+          const state = action.querySelector('[role="status"]');
+          button.hidden = request.state === 'done';
+          button.disabled = request.state === 'queued' || request.state === 'running';
+          if (request.state === 'done') {
+            const link = document.createElement('a');
+            link.href = '/drafts/' + key;
+            link.textContent = '작성한 초안 보기';
+            state.replaceChildren(link);
+          } else {
+            const labels = { queued: '작성 대기', running: '작성·검수 중', held: '작성 보류', failed: '작성 실패' };
+            state.textContent = [labels[request.state], request.message].filter(Boolean).join(' · ');
+          }
+        }
+      }
+      for (const action of draftActions) {
+        const key = action.dataset.draftKey;
+        action.querySelector('button').addEventListener('click', async () => {
+          renderDraftRequest(key, { state: 'queued' });
+          try {
+            const response = await fetch('/api/draft-requests/' + key, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' }
+            });
+            if (!response.ok) throw new Error();
+            await refreshWriting();
+          } catch {
+            renderDraftRequest(key, { state: 'failed', message: '요청을 다시 보낼 수 있습니다.' });
+          }
+        });
+      }
+      async function refreshWriting() {
+        try {
+          const response = await fetch('/api/draft-requests', { cache: 'no-store' });
+          if (!response.ok) return;
+          const requests = await response.json();
+          for (const [key, request] of Object.entries(requests)) renderDraftRequest(key, request);
+        } catch {
+          // The next poll retries without discarding the displayed state.
+        }
+      }
+      function showPublished(item) {
+        const button = list.querySelector('[data-publication="' + item.id + '"]');
+        if (!button) return;
+        const feedback = button.nextElementSibling;
+        const link = document.createElement('a');
+        link.href = new URL(item.path, 'https://kingkong.gltr-ous.us/').href;
+        link.textContent = '공개 기사 보기';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        feedback.replaceChildren(link);
+        button.hidden = true;
+      }
+
+      async function refreshPublished() {
+        try {
+          const response = await fetch('/api/publish', { cache: 'no-store' });
+          if (response.ok) {
+            for (const item of await response.json()) showPublished(item);
+          }
+        } catch {
+          // 기존 표시를 유지하고 다음에 다시 확인한다.
+        }
+      }
+
+      async function refresh() {
+        await refreshDrafts();
+        await Promise.all([refreshPlanning(), refreshWriting(), refreshPublished()]);
+      }
+      refresh();
+      setInterval(refresh, 4000);
+    </script>
+  </main>
+</body>
+</html>

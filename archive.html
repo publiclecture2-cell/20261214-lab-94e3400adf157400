@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>새 기사 전체 · 동네일보</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/dongne-ilbo-180.png">
+  <meta name="apple-mobile-web-app-title" content="동네일보">
+  <meta name="theme-color" content="#281139">
+  <link rel="stylesheet" href="/assets/typography.css">
+  <style>
+    :root { color-scheme:light; --ink:#27222d; --muted:#5d5362; --line:#d8cfd8; --accent:#6c315d; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fdfbf6; font-size:1.05rem; line-height:1.55; }
+    .frame { width:min(100% - 2rem, 58rem); margin:auto; }
+    header { border-bottom:3px double #36273d; padding:.8rem 0; }
+    header .frame { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    a { color:inherit; text-underline-offset:.2em; }
+    header a:first-child { font-size:1.4rem; font-weight:800; text-decoration:none; }
+    a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    main { padding-block:clamp(1rem,4vw,2.5rem); }
+    h1 { margin:0 0 .25rem; font-size:clamp(2rem,5vw,3rem); line-height:1.2; }
+    .count { margin:0 0 1rem; color:var(--muted); }
+    .archive-list { margin:0; padding:0; list-style:none; }
+    .archive-entry { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,115px); align-items:start; gap:.7rem 1rem; padding:.85rem 0; border-top:1px solid var(--line); }
+    .archive-entry h2 { margin:.12rem 0; font-size:clamp(1.17rem,2.6vw,1.55rem); line-height:1.36; word-break:keep-all; overflow-wrap:anywhere; }
+    .archive-entry h2 a { text-decoration:none; }
+    .archive-entry h2 a:hover { text-decoration:underline; }
+    .archive-entry img { width:100%; height:auto; display:block; aspect-ratio:3/2; object-fit:cover; }
+    .category,.summary { margin:0; color:var(--muted); font-size:.94rem; }
+    .category { color:var(--accent); font-weight:750; }
+    .pages { display:flex; align-items:center; justify-content:center; gap:.75rem; border-top:1px solid var(--line); padding-top:1rem; }
+    .pages button { font:inherit; color:var(--ink); background:transparent; border:1px solid var(--line); padding:.35rem .62rem; cursor:pointer; }
+    .pages button:disabled { opacity:.45; cursor:default; }
+    [hidden] { display:none!important; }
+    @media(max-width:480px) {
+      .archive-entry { grid-template-columns:minmax(0,1fr) 68px; gap:.65rem; }
+      .summary { font-size:.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="frame"><a href="/">동네일보</a><a href="/#latest">첫 화면의 새 기사</a></div></header>
+  <main class="frame">
+    <h1 id="archive-title" tabindex="-1">새 기사 전체</h1>
+    <p class="count">공개 순서 · 34편</p>
+    <ol class="archive-list" id="archive-list"><li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:31:27+09:00">2026-12-16</time></p><h2><a href="articles/news-f1e1cc5cde6c3840f432.html">서울시, 행촌동 210-2 일대 신속통합기획 확정…최고 23층 1590세대 계획</a></h2><p class="summary">서울시는 인왕산 자락 행촌동 210-2 일대에 최고 23층, 1590세대 규모의 주거단지를 조성하는 신속통합기획을 확정했다고 12월 16일 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:30:43+09:00">2026-12-16</time></p><h2><a href="articles/news-4f092da3abc3b5273184.html">기후동행패스 이용 서울시민, 12월 21일부터 따릉이 30일권 3천 원에 구매</a></h2><p class="summary">서울시는 12월 21일부터 기후동행패스를 이용하는 서울시민이 공공자전거 따릉이 30일 정기권을 57% 할인된 3천 원에 살 수 있다고 16일 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:30:07+09:00">2026-12-16</time></p><h2><a href="articles/news-d204b63a5f95a3bf71fe.html">서울형 R&amp;D 지원 보안기업, 114억 원 투자 유치…도로 실증 기술은 공공구매로</a></h2><p class="summary">서울시는 12월 16일 서울형 연구개발(R&amp;D) 지원 사업의 성과로 인공지능(AI) 보안기업이 114억 원의 투자를 유치한 사례와 서울시 도로에서 기술을 시험한 뒤 공공기관이 구매한 사례를 공개했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:29:36+09:00">2026-12-16</time></p><h2><a href="articles/news-db87a24bebae85b5bc63.html">서울시, 2027년 대학·청년 행사서 ‘서울 영테크’ 방문 재무 상담 확대 계획</a></h2><p class="summary">서울시는 2027년 대학과 청년 행사 현장을 찾아가는 ‘서울 영테크’ 재무 상담을 확대할 계획이라고 12월 16일 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:29:05+09:00">2026-12-16</time></p><h2><a href="articles/news-5a733bc5bbd584a91b4e.html">한강버스 겨울에도 정상 운항…뚝섬·잠실·여의도에 한파대피소 운영</a></h2><p class="summary">서울시 미래한강본부는 12월 16일 한강버스가 겨울에도 정상 운항한다고 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:28:34+09:00">2026-12-16</time></p><h2><a href="articles/news-dbcff510fbcf50701dee.html">이재명·시진핑, G20서 약 16분간 회동…2027년 한중 수교 35주년 교류 확대 논의</a></h2><p class="summary">이재명 대통령과 시진핑 중국 국가주석이 12월 15일(현지시간) 오전 미국 마이애미에서 열린 주요 20개국(G20) 정상회의장에서 약 16분간 따로 만나 2027년 한중 수교 35주년을 맞아 교류를 확대하는 방안을 논의했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:28:03+09:00">2026-12-16</time></p><h2><a href="articles/news-7ed07b263f353813451a.html">2027년부터 WTO 국제입찰 공사 기준 상향…중앙행정기관 88억→97억원, 공공기관 265억→291억원</a></h2><p class="summary">재정경제부는 세계무역기구(WTO) 정부조달협정에 따른 국제입찰 기준금액을 중앙행정기관 발주 공사는 88억원에서 97억원으로, 공공기관 발주 공사는 265억원에서 291억원으로 올려 고시했다고 12월 16일 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:27:17+09:00">2026-12-16</time></p><h2><a href="articles/news-2eee788b840eebba5d86.html">재정경제부, 2027년 경제정책 의견 수렴…전문가들 골목상권·일자리 대책 제안</a></h2><p class="summary">재정경제부가 12월 16일 정부서울청사에서 2027년 경제정책방향을 마련하기 위한 전문가 간담회를 열었다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:26:42+09:00">2026-12-16</time></p><h2><a href="articles/news-c55715b7d537ddb66746.html">정부, 2030년까지 바이오 거점 최대 5곳 지정·데이터 통합 플랫폼 구축 추진</a></h2><p class="summary">국가바이오혁신위원회는 16일 정부서울청사에서 제2차 전체회의를 열고 2030년까지 전국 바이오 클러스터 가운데 최대 5곳을 거점으로 지정하고 바이오데이터 통합 플랫폼을 구축하는 전략을 의결했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:26:06+09:00">2026-12-16</time></p><h2><a href="articles/news-863149b9bb872982103c.html">삼성, 갤럭시 ‘글로벌 골즈’ 앱 광고 수익만큼 기부…청년 지원 사업에 모금액 활용</a></h2><p class="summary">삼성은 12월 15일 갤럭시 이용자가 ‘삼성 글로벌 골즈’ 앱에서 광고를 보면 광고 수익과 같은 금액을 기부한다고 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:25:24+09:00">2026-12-16</time></p><h2><a href="articles/news-cd73fe3ff541fcc2c773.html">11월 청년 고용률 전년 대비 1.1%포인트 하락…정부, 연내 ‘국민일자리 프로젝트’ 발표 계획</a></h2><p class="summary">2026년 11월 청년 고용률이 지난해 같은 달보다 1.1%포인트 하락했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:24:37+09:00">2026-12-16</time></p><h2><a href="articles/news-0798f2665c33851b80e9.html">미국, G20서 인도와 미국산 공산품 관세 인하·철폐 합의…베트남과는 공산품·농산물 관세 철폐 협정 서명</a></h2><p class="summary">미국 백악관은 15일(현지시간) 플로리다주 도럴에서 열린 주요 20개국(G20) 정상회의에서 인도가 모든 미국산 공산품에 대한 관세를 낮추거나 없애기로 합의했다고 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:23:38+09:00">2026-12-16</time></p><h2><a href="articles/news-5a3e5c4a1f043adbe2f2.html">구매대행·예약판매 피해 상담 254건…서울시, 현금 선결제 주의 당부</a></h2><p class="summary">서울시는 12월 16일 해외 유명 가구나 명품처럼 구하기 어려운 상품을 구매대행이나 예약판매로 살 때 현금 선결제에 주의하라고 당부했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-16T19:23:12+09:00">2026-12-16</time></p><h2><a href="articles/news-43383c10a0a852e0d0f5.html">서울시, 공공시설을 이웃 만나는 공간으로…이음라운지 500곳 추진</a></h2><p class="summary">서울시는 12월 16일 공공시설을 주민들이 이웃과 만나는 공간으로 활용하는 ‘연결도시 서울’ 계획을 발표했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">소셜·블로그 · <time datetime="2026-12-16T19:21:06+09:00">2026-12-16</time></p><h2><a href="articles/news-7ee6b92f7e1e1ee6ec50.html">세스 고딘, 얼굴과 목소리 갖춘 ‘에마’와 대화…“문자 챗봇과 다른 느낌”</a></h2><p class="summary">세스 고딘은 12월 16일 자신의 블로그에서 뉴언스(Nuance)가 얼굴과 목소리, 개성을 부여한 ‘에마(Emma)’와 대화한 경험을 소개했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">소셜·블로그 · <time datetime="2026-12-16T19:20:06+09:00">2026-12-16</time></p><h2><a href="articles/news-7a643d6cf5c8403c9669.html">손흥민, 질레트 랩스 아침 면도 습관 소개…LA 팬들과 함께한 영상도 안내</a></h2><p class="summary">손흥민이 11월 3일 자신의 인스타그램에 질레트 랩스 면도기로 아침마다 면도하며 하루를 시작한다고 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T21:00:35+09:00">2026-12-15</time></p><h2><a href="articles/news-e461a5518fd907e3c024.html">AMRO, 2027년 한국 성장률 4.0% 전망…반도체가 성장 견인</a></h2><p class="summary">아세안+3 거시경제조사기구(AMRO)는 12월 10일 한국 연례협의 예비 평가에서 한국 경제가 2026년 약 3.9%, 2027년 4.0% 성장할 것으로 전망했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:59:49+09:00">2026-12-15</time></p><h2><a href="articles/news-4326dc1d7bcc589a7559.html">삼성전자, 미국 모덱서스 인수 계약…2027년 3분기 완료 목표</a></h2><p class="summary">삼성전자가 미국 데이터센터 냉각 업체 지분 100%를 인수하는 계약을 체결했다. 주주와 규제 당국의 승인이 남아 있다.</p></div><img src="assets/photo-samsung.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:59:13+09:00">2026-12-15</time></p><h2><a href="articles/news-e84e2a355d16ec46a072.html">삼성전자 미국 자회사, 모덱서스 인수자금 증자 결정…신주 발행 없어</a></h2><p class="summary">삼성전자는 미국 자회사 삼성전자아메리카(SEA)가 모덱서스솔루션스(Modexus Solutions) 지분 100%를 인수하기 위해 약 19조원 규모의 유상증자를 결정했다고 9일 공시했다.</p></div><img src="assets/photo-samsung.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:58:15+09:00">2026-12-15</time></p><h2><a href="articles/news-a2ac0fe83f0c36a73621.html">신한투자증권, 원화외평채 1년 누적 낙찰액 1위</a></h2><p class="summary">재정경제부는 2026년 원화표시 외국환평형기금 채권(원화외평채) 우수 입찰기관으로 신한투자증권, 삼성증권, 도이치은행을 선정했다고 12월 11일 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:57:39+09:00">2026-12-15</time></p><h2><a href="articles/news-da4af418b98dcfa391c0.html">정부, 개발협력 정책 자문을 무역·투자와 잇는 방안 논의</a></h2><p class="summary">재정경제부는 12월 11일과 12일 서울에서 열린 두 개발협력 학회 행사에서 지식공유사업(KSP)의 정책 자문을 무역·투자 협력으로 연결하는 방안을 학계와 논의했다고 13일 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:56:58+09:00">2026-12-15</time></p><h2><a href="articles/news-a4f38d27b73ef9a732ec.html">정부, 해외 투자자의 원화계좌 없는 국내 주식 거래 점검 추진</a></h2><p class="summary">정부가 해외 투자자가 국내에 원화 현금계좌를 개설하지 않고도 환전과 결제를 거쳐 한국 주식에 투자할 수 있는지 실제 거래로 점검한다.</p></div><img src="assets/photo-krx.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:55:37+09:00">2026-12-15</time></p><h2><a href="articles/news-d360e275c551db9960b2.html">삼성전자 모덱서스 인수 공시로 본 합병 방식과 승인 조건</a></h2><p class="summary">삼성전자는 미국 자회사 삼성전자 아메리카가 미국 공조기기 업체 모덱서스 솔루션스(Modexus Solutions) 지분 100%를 약 19조원에 인수하기로 했다고 12월 9일 공시했다.</p></div><img src="assets/photo-samsung.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:54:18+09:00">2026-12-15</time></p><h2><a href="articles/news-38e851fdf33d45ae5d55.html">미국 기준금리 0.25%포인트 인상…정부·한은, 국내 시장 점검</a></h2><p class="summary">미국 연방준비제도가 기준금리를 0.25%포인트 올려 연 4.00~4.25%로 정했다고 재정경제부가 밝혔다. 정부와 한국은행은 한국 시간으로 12월 10일 오전 8시 회의를 열고 국내 금융·외환·부동산 시장과 기업 신용 상황을 점검했다.</p></div><img src="assets/photo-bank.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:50:32+09:00">2026-12-15</time></p><h2><a href="articles/news-a080990b0d42dd278279.html">이 대통령, 자본시장 개혁 제안 부처가 거부하면 직보 요청</a></h2><p class="summary">이재명 대통령은 12월 2일 청와대에서 김용범 자본시장 대전환위원장을 만나 위원회의 정책 제안을 담당 부처가 받아들이지 않으면 대통령에게 직접 보고하라고 당부했다.</p></div><img src="assets/photo-krx.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:50:06+09:00">2026-12-15</time></p><h2><a href="articles/news-63e68a2997d12cdc6d2f.html">납품대금 정산기한 60일→30일 개정 추진…대상·시행일은 미공개</a></h2><p class="summary">이재명 대통령은 12월 3일 청와대에서 열린 제55차 수석보좌관회의에서 납품대금의 법정 정산기한을 60일에서 30일로 줄이는 상생법·하도급법 개정안의 입법 진행 상황을 점검했다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:49:35+09:00">2026-12-15</time></p><h2><a href="articles/news-4576823d5245d14596fb.html">청와대 ‘강성우 씨 누적 봉사 5만 시간’…1365 포털 등록 기준</a></h2><p class="summary">청와대는 12월 11일 ‘2026 세계 자원봉사자의 해’ 기념 오찬 간담회에 참석한 강성우 씨의 누적 봉사활동 시간이 5만 시간 이상으로, 1365 자원봉사포털 기준 국내 최장이라고 밝혔다.</p></div></li>
+<li class="archive-entry"><div><p class="category">보도자료·공시 · <time datetime="2026-12-15T20:49:34+09:00">2026-12-15</time></p><h2><a href="articles/news-4763dd7bc6e082687915.html">한·체코, 두코바니 원전 2기 진행 상황 매달 점검…추가 2기는 검토 중</a></h2><p class="summary">한국과 체코가 두코바니 원전 2기 건설 사업의 진행 상황을 매달 함께 점검하고 있다고 카렐 하블리첵 체코 제1부총리 겸 산업통상부 장관이 12월 11일 밝혔다.</p></div><img src="assets/photo-dukovany.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">문화·연예</p><h2><a href="articles/bts-japan-arirang.html">BTS, 2027년 일본 공연 9회 추가…첫 티켓 추첨 1월 7일</a></h2><p class="summary">방탄소년단(BTS)이 2027년 월드투어 ‘아리랑’ 일본 공연을 삿포로에서 2회, 도쿄에서 7회 추가한다.</p></div><img src="assets/photo-bts-japan.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">문화·연예</p><h2><a href="articles/bts-singapore-arirang.html">BTS 싱가포르 공연 12월 17일 시작…센토사 팬 빌리지는 별도 입장권</a></h2><p class="summary">방탄소년단(BTS)이 싱가포르 내셔널 스타디움에서 12월 17·19·20·22일 네 차례 공연한다.</p></div><img src="assets/photo-bts-london.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">문화·연예</p><h2><a href="articles/bts-membership-refunds.html">BTS 글로벌 멤버십 환불 기준 변경…국내 인증 후 12월 15일 정오부터 구매한 건 대상</a></h2><p class="summary">빅히트 뮤직은 공정거래위원회와 협의한 약관 자율 시정에 따라 BTS 글로벌 아미 멤버십 환불 기준을 바꾼다고 위버스샵에 공지했다.</p></div><img src="assets/photo-bts-london.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">문화·연예</p><h2><a href="articles/bts-japan-merch.html">BTS 일본 투어 상품, 12월 16일부터 예약…배송은 2027년 3월 예정</a></h2><p class="summary">방탄소년단(BTS)의 일본 ‘아리랑’ 투어 공식 상품 사전 예약이 12월 16일 낮 12시부터 23일 오후 6시까지 진행된다.</p></div><img src="assets/photo-bts-japan.jpg" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">문화·연예</p><h2><a href="articles/stray-kids-skz-replay.html">스트레이 키즈 ‘SKZ-REPLAY 2026 Pt.2’ 12월 17일 오후 2시 공개 예정</a></h2><p class="summary">스트레이 키즈의 ‘SKZ-REPLAY 2026 Pt.2’가 2026년 12월 17일 오후 2시(한국 시간)에 공개될 예정이다.</p></div><img src="assets/photo-skz.png" width="1200" height="800" alt="" loading="lazy"></li>
+<li class="archive-entry"><div><p class="category">경제·공시</p><h2><a href="articles/samsung-shareholdings.html">삼성전자 최대주주 측 보유주식 6,101주 증가…공시 지분율 17.32% 유지</a></h2><p class="summary">삼성전자 최대주주와 특수관계인이 보유한 주식이 직전 보고 때보다 6,101주 늘었다.</p></div><img src="assets/photo-samsung.jpg" width="1200" height="800" alt="" loading="lazy"></li></ol>
+    <nav class="pages" aria-label="기사 목록 페이지" id="archive-pages" hidden>
+      <button id="archive-prev" type="button">이전 페이지</button>
+      <span id="archive-page" role="status"></span>
+      <button id="archive-next" type="button">다음 페이지</button>
+    </nav>
+  </main>
+  <script>
+    const entries = [...document.querySelectorAll('.archive-entry')];
+    const size = 18;
+    const total = Math.ceil(entries.length / size);
+    const previous = document.getElementById('archive-prev');
+    const next = document.getElementById('archive-next');
+    const title = document.getElementById('archive-title');
+    let current = 0;
+    function showPage() {
+      entries.forEach((entry, i) => { entry.hidden = Math.floor(i / size) !== current; });
+      previous.disabled = current === 0;
+      next.disabled = current === total - 1;
+      document.getElementById('archive-page').textContent = (current + 1) + ' / ' + total;
+    }
+    function go(step) {
+      current += step;
+      showPage();
+      title.focus();
+    }
+    if (total > 1) {
+      document.getElementById('archive-pages').hidden = false;
+      previous.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      showPage();
+    }
+  </script>
+</body>
+</html>
